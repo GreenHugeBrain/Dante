@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>კაფე დანტე — Café Dante · ლერმონტოვი 15, თბილისი</title>
+  <meta name="description" content="კაფე დანტე — ვინტაჟური ანტიკვარიატი, ბალკონი, კლასიკური მუსიკა. ღიაა 4:00-მდე. ☎ 555 39 92 22" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Sans+Georgian:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+    :root {
+      --wine:    #5c1a28;
+      --wine2:   #7a2235;
+      --wine-lt: #9e3a50;
+      --wine-dim:rgba(92,26,40,0.08);
+      --wine-border:rgba(92,26,40,0.18);
+      --gold:    #b8963a;
+      --gold-lt: #d4b050;
+      --gold-dim:rgba(184,150,58,0.1);
+      --ivory:   #f7f2e7;
+      --ivory2:  #f0e9d8;
+      --parch:   #e8deca;
+      --dark:    #120a06;
+      --ink:     #1e1008;
+      --sepia:   #8a6f58;
+      --muted:   #9a8270;
+      --border:  rgba(30,16,8,0.1);
+      --border2: rgba(184,150,58,0.2);
+    }
+
+    html { scroll-behavior:smooth; overflow-x:hidden; }
+    body {
+      font-family:'Noto Sans Georgian','DM Sans',sans-serif;
+      background:var(--ivory); color:var(--ink); overflow-x:hidden;
+      cursor:none;
+    }
+
+    /* ── CURSOR ── */
+    #cur {
+      position:fixed; z-index:9999; pointer-events:none;
+      width:16px; height:16px; border-radius:50%;
+      border:1.5px solid var(--wine); background:transparent;
+      transform:translate(-50%,-50%);
+      transition:width 0.25s, height 0.25s, background 0.25s, border-color 0.25s;
+      mix-blend-mode:multiply;
+    }
+    #cur.h {
+      width:36px; height:36px;
+      background:rgba(92,26,40,0.08);
+      border-color:var(--gold);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:28px 70px;
+      transition:all 0.5s;
+    }
+    nav.s {
+      background:rgba(247,242,231,0.96);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
+      padding:16px 70px;
+      box-shadow:0 4px 28px rgba(18,10,6,0.07);
+    }
+    .logo { text-decoration:none; }
+    .logo-ka {
+      font-family:'IM Fell English',serif;
+      font-size:1.5rem; font-style:italic;
+      color:var(--wine); letter-spacing:0.02em; line-height:1;
+    }
+    .logo-en {
+      font-size:0.55rem; font-weight:600; letter-spacing:0.22em; text-transform:uppercase;
+      color:var(--sepia); margin-top:2px;
+    }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a {
+      text-decoration:none; color:var(--sepia);
+      font-size:0.72rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+      transition:color 0.3s; position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0;
+      width:0; height:1px; background:var(--wine); transition:width 0.3s;
+    }
+    .nav-links a:hover { color:var(--wine); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-reserve {
+      display:flex; align-items:center; gap:8px;
+      padding:9px 22px; border-radius:2px;
+      border:1px solid var(--wine-border);
+      color:var(--wine); font-size:0.72rem; font-weight:600; letter-spacing:0.06em;
+      text-decoration:none; text-transform:uppercase;
+      transition:all 0.3s; background:transparent;
+    }
+    .nav-reserve:hover { background:var(--wine); color:var(--ivory); border-color:var(--wine); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height:100vh; position:relative; overflow:hidden;
+      display:flex; align-items:flex-end;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85') center/cover no-repeat;
+      filter:saturate(0.5) sepia(0.4) brightness(0.55);
+      animation:bgZoom 20s ease-in-out infinite alternate;
+      transform-origin:center;
+    }
+    @keyframes bgZoom { from{transform:scale(1);} to{transform:scale(1.04);} }
+    /* Vignette */
+    .hero-vignette {
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at center, transparent 30%, rgba(18,10,6,0.7) 100%),
+        linear-gradient(to top, rgba(18,10,6,0.9) 0%, rgba(18,10,6,0.1) 55%, transparent 100%);
+    }
+    /* Antique grain overlay */
+    .hero-grain {
+      position:absolute; inset:0; opacity:0.04;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events:none;
+    }
+    /* Decorative top border */
+    .hero-ornament {
+      position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(90deg, transparent, var(--gold), var(--wine), var(--gold), transparent);
+    }
+    .hero-inner {
+      position:relative; z-index:2;
+      width:100%; max-width:1160px; margin:0 auto;
+      padding:0 70px 90px;
+    }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:12px;
+      font-size:0.6rem; font-weight:700; letter-spacing:0.28em; text-transform:uppercase;
+      color:var(--gold-lt); margin-bottom:22px;
+      animation:fu 0.8s ease both;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after { content:'✦'; opacity:0.6; }
+    .hero-title {
+      font-family:'IM Fell English', serif;
+      font-size:clamp(4rem,10vw,8.5rem);
+      font-style:italic; line-height:0.9;
+      color:var(--ivory); letter-spacing:-0.02em;
+      margin-bottom:8px;
+      animation:fu 0.8s 0.1s ease both;
+    }
+    .hero-title-ka {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.6rem,3.5vw,2.8rem);
+      font-weight:300; font-style:italic;
+      color:rgba(247,242,231,0.55); letter-spacing:0.06em;
+      margin-bottom:32px;
+      animation:fu 0.8s 0.18s ease both;
+    }
+    .hero-rule {
+      width:80px; height:1px;
+      background:linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom:28px;
+      animation:fu 0.8s 0.26s ease both;
+    }
+    .hero-desc {
+      font-size:0.95rem; color:rgba(247,242,231,0.65);
+      line-height:1.9; font-weight:300; max-width:500px;
+      margin-bottom:42px;
+      animation:fu 0.8s 0.32s ease both;
+    }
+    .hero-meta {
+      display:flex; gap:32px; flex-wrap:wrap;
+      margin-bottom:40px;
+      animation:fu 0.8s 0.38s ease both;
+    }
+    .hm {
+      display:flex; align-items:center; gap:10px;
+      color:rgba(247,242,231,0.5); font-size:0.78rem;
+    }
+    .hm-ico { font-size:1rem; }
+    .hm strong { color:rgba(247,242,231,0.85); font-weight:600; }
+    .hero-btns {
+      display:flex; gap:14px; flex-wrap:wrap;
+      animation:fu 0.8s 0.44s ease both;
+    }
+    .btn-wine {
+      padding:14px 34px; border:1px solid var(--wine2);
+      background:var(--wine); color:var(--ivory);
+      font-size:0.78rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+      text-decoration:none; border-radius:2px;
+      transition:all 0.35s; position:relative; overflow:hidden;
+    }
+    .btn-wine::before {
+      content:''; position:absolute; inset:0;
+      background:var(--gold); transform:translateX(-100%); transition:transform 0.4s;
+    }
+    .btn-wine:hover::before { transform:translateX(0); }
+    .btn-wine:hover { color:var(--dark); border-color:var(--gold); transform:translateY(-2px); box-shadow:0 12px 32px rgba(92,26,40,0.25); }
+    .btn-wine span { position:relative; z-index:1; }
+    .btn-ghost-wine {
+      padding:14px 34px; border:1px solid rgba(247,242,231,0.25);
+      color:rgba(247,242,231,0.75); font-size:0.78rem; font-weight:600;
+      letter-spacing:0.1em; text-transform:uppercase;
+      text-decoration:none; border-radius:2px;
+      transition:all 0.35s;
+    }
+    .btn-ghost-wine:hover { border-color:rgba(247,242,231,0.5); color:var(--ivory); transform:translateY(-2px); }
+
+    /* Hero floating badge */
+    .hero-badge {
+      position:absolute; top:120px; right:70px;
+      width:110px; height:110px; border-radius:50%;
+      border:1px solid rgba(184,150,58,0.4);
+      display:flex; align-items:center; justify-content:center;
+      flex-direction:column; text-align:center;
+      background:rgba(18,10,6,0.6); backdrop-filter:blur(12px);
+      animation:fu 1s 0.5s ease both, badgePulse 4s 1.5s ease-in-out infinite;
+    }
+    @keyframes badgePulse { 0%,100%{box-shadow:0 0 0 0 rgba(184,150,58,0);} 50%{box-shadow:0 0 0 8px rgba(184,150,58,0.08);} }
+    .hb-n { font-family:'IM Fell English',serif; font-size:2.2rem; font-style:italic; color:var(--gold-lt); line-height:1; }
+    .hb-l { font-size:0.42rem; color:rgba(247,242,231,0.45); letter-spacing:0.14em; text-transform:uppercase; margin-top:3px; }
+
+    @keyframes fu { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+    /* ── GOLD TICKER ── */
+    .ticker { background:var(--wine); padding:10px 0; overflow:hidden; }
+    .ticker-inner { display:flex; animation:tick 30s linear infinite; white-space:nowrap; }
+    .tick-item {
+      color:rgba(247,242,231,0.7); font-size:0.6rem; font-weight:600;
+      letter-spacing:0.22em; text-transform:uppercase; padding:0 28px;
+      display:flex; align-items:center; gap:28px;
+    }
+    .tick-item::after { content:'✦'; opacity:0.4; font-size:0.5rem; }
+    @keyframes tick { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* ── REVEAL ── */
+    .rv  { opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease; }
+    .rvl { opacity:0; transform:translateX(-32px); transition:opacity 0.8s ease, transform 0.8s ease; }
+    .rvr { opacity:0; transform:translateX(32px);  transition:opacity 0.8s ease, transform 0.8s ease; }
+    .rv.on,.rvl.on,.rvr.on { opacity:1; transform:none; }
+    .d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+    .d4{transition-delay:.28s}.d5{transition-delay:.35s}.d6{transition-delay:.42s}
+    .d7{transition-delay:.49s}.d8{transition-delay:.56s}
+
+    /* ── LAYOUT ── */
+    .sec { padding:110px 70px; }
+    .ct  { max-width:1160px; margin:0 auto; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:14px;
+      font-size:0.58rem; font-weight:700; letter-spacing:0.26em; text-transform:uppercase;
+      color:var(--wine); margin-bottom:18px;
+    }
+    .eyebrow::before { content:'✦'; color:var(--gold); }
+    .h2 {
+      font-family:'IM Fell English',serif;
+      font-size:clamp(2.4rem,5vw,4rem); font-style:italic;
+      line-height:1; letter-spacing:-0.01em;
+      color:var(--ink); margin-bottom:18px;
+    }
+    .h2-sub {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1rem; font-weight:300; font-style:italic;
+      color:var(--sepia); margin-bottom:24px; letter-spacing:0.04em;
+    }
+    .sub { font-size:0.9rem; color:var(--muted); line-height:1.95; font-weight:300; max-width:440px; }
+    .rule { width:60px; height:1px; background:linear-gradient(90deg,var(--wine),var(--gold),transparent); margin-bottom:28px; }
+
+    /* ── ABOUT ── */
+    #about { background:var(--ivory2); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:center; }
+    .about-img-stack { position:relative; height:560px; }
+    .ai {
+      position:absolute; border-radius:3px; overflow:hidden;
+      box-shadow:0 20px 60px rgba(18,10,6,0.14);
+    }
+    .ai img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s; }
+    .ai:hover img { transform:scale(1.04); }
+    .ai-main { width:300px; height:400px; top:0; left:0; z-index:2; animation:floatA 9s ease-in-out infinite; }
+    .ai-sec  { width:230px; height:310px; bottom:0; right:0; z-index:3; animation:floatB 11s ease-in-out infinite; border:4px solid var(--ivory); }
+    .ai-card {
+      position:absolute; top:40px; right:-20px; z-index:4;
+      background:var(--ivory); border:1px solid var(--border2);
+      border-radius:2px; padding:16px 20px;
+      box-shadow:0 8px 32px rgba(18,10,6,0.1);
+      animation:floatB 12s ease-in-out infinite;
+    }
+    .ai-card-n { font-family:'IM Fell English',serif; font-style:italic; font-size:2rem; color:var(--wine); line-height:1; }
+    .ai-card-l { font-size:0.58rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase; }
+    .ai-night {
+      position:absolute; bottom:120px; left:-14px; z-index:4;
+      background:var(--wine); border-radius:2px; padding:12px 18px;
+      box-shadow:0 8px 24px rgba(92,26,40,0.25);
+      animation:floatA 14s ease-in-out infinite;
+    }
+    .ai-night-l { font-size:0.52rem; color:rgba(247,242,231,0.6); letter-spacing:0.14em; text-transform:uppercase; }
+    .ai-night-v { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; font-style:italic; color:var(--gold-lt); margin-top:4px; }
+    @keyframes floatA { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+    @keyframes floatB { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+    .feat-list { display:flex; flex-direction:column; gap:0; margin-top:36px; }
+    .fi {
+      display:flex; gap:20px; align-items:flex-start;
+      padding:20px 0; border-bottom:1px solid var(--border);
+      transition:padding-left 0.3s;
+    }
+    .fi:last-child { border-bottom:none; }
+    .fi:hover { padding-left:8px; }
+    .fi-num {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size:2rem; color:var(--wine); opacity:0.25; line-height:1; flex-shrink:0; min-width:36px;
+    }
+    .fi-body strong { display:block; font-weight:600; color:var(--ink); font-size:0.9rem; margin-bottom:4px; }
+    .fi-body span { font-size:0.78rem; color:var(--muted); line-height:1.7; }
+
+    /* ── AMBIANCE FULL ── */
+    #ambiance {
+      background:var(--dark);
+      min-height:100vh; display:flex; align-items:center;
+      position:relative; overflow:hidden;
+    }
+    .amb-bg {
+      position:absolute; inset:0;
+      background:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1600&q=80') center/cover no-repeat;
+      filter:saturate(0.3) sepia(0.5) brightness(0.3);
+    }
+    .amb-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(18,10,6,0.85) 0%, rgba(92,26,40,0.4) 100%);
+    }
+    .amb-inner { position:relative; z-index:2; max-width:1160px; margin:0 auto; padding:0 70px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .amb-text .h2 { color:var(--ivory); }
+    .amb-text .h2-sub { color:rgba(247,242,231,0.4); }
+    .amb-text .sub { color:rgba(247,242,231,0.5); max-width:380px; margin-bottom:40px; }
+    .amb-rule { width:60px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:28px; }
+    .amb-quotes { display:flex; flex-direction:column; gap:20px; }
+    .amb-q {
+      background:rgba(247,242,231,0.04); border:1px solid rgba(247,242,231,0.08);
+      border-left:2px solid var(--gold); border-radius:2px;
+      padding:22px 24px;
+      transition:background 0.3s;
+    }
+    .amb-q:hover { background:rgba(247,242,231,0.07); }
+    .amb-q-text {
+      font-family:'Cormorant Garamond',serif; font-style:italic;
+      font-size:1rem; color:rgba(247,242,231,0.75); line-height:1.75; margin-bottom:12px;
+    }
+    .amb-q-author { font-size:0.6rem; color:rgba(247,242,231,0.3); letter-spacing:0.14em; text-transform:uppercase; }
+    .balcony-tag {
+      display:inline-flex; align-items:center; gap:8px; margin-bottom:28px;
+      background:rgba(184,150,58,0.15); border:1px solid rgba(184,150,58,0.3);
+      border-radius:2px; padding:7px 16px;
+      font-size:0.6rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+      color:var(--gold-lt);
+    }
+
+    /* ── MENU ── */
+    #menu { background:var(--ivory); }
+    .menu-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; flex-wrap:wrap; gap:20px; }
+    .menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); }
+    .mc {
+      background:var(--ivory); padding:36px;
+      position:relative; overflow:hidden;
+      transition:background 0.3s;
+    }
+    .mc::before {
+      content:''; position:absolute; inset:0;
+      background:var(--ivory2); opacity:0; transition:opacity 0.3s;
+    }
+    .mc:hover::before { opacity:1; }
+    .mc:hover { z-index:1; }
+    .mc-inner { position:relative; z-index:1; }
+    .mc-cat {
+      font-size:0.55rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+      color:var(--wine); margin-bottom:10px;
+    }
+    .mc-name {
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size:1.3rem; color:var(--ink); margin-bottom:8px;
+      line-height:1.2;
+    }
+    .mc-desc { font-size:0.78rem; color:var(--muted); line-height:1.7; margin-bottom:20px; }
+    .mc-footer { display:flex; justify-content:space-between; align-items:center; }
+    .mc-price { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.1rem; color:var(--wine); }
+    .mc-tag {
+      font-size:0.55rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+      border:1px solid var(--wine-border); color:var(--wine);
+      padding:4px 10px; border-radius:1px;
+    }
+    .mc-img {
+      width:100%; aspect-ratio:4/3; border-radius:2px; overflow:hidden; margin-bottom:20px;
+    }
+    .mc-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s; }
+    .mc:hover .mc-img img { transform:scale(1.05); }
+    .mc-full { grid-column:span 2; display:grid; grid-template-columns:1fr 1fr; }
+    .mc-full .mc-img { margin:0; border-radius:0; }
+    .mc-full .mc-inner { padding:36px; }
+    .mc-full .mc-inner .mc-name { font-size:1.7rem; }
+
+    /* ── GALLERY ── */
+    #gallery { background:var(--ivory2); padding-bottom:60px; }
+    .gal-intro { text-align:center; margin-bottom:48px; }
+    .photo-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:6px; }
+    .photo-strip2 { display:grid; grid-template-columns:2fr 1fr 2fr; gap:6px; }
+    .ps { border-radius:2px; overflow:hidden; position:relative; }
+    .ps img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s, filter 0.4s; filter:saturate(0.85) sepia(0.1); }
+    .ps:hover img { transform:scale(1.05); filter:saturate(1) sepia(0); }
+    .ps-a { height:200px; }
+    .ps-b { height:260px; }
+
+    /* ── REVIEWS ── */
+    #reviews { background:var(--dark); position:relative; overflow:hidden; }
+    #reviews::before {
+      content:'"'; position:absolute; top:-40px; left:-20px;
+      font-family:'IM Fell English',serif; font-size:28rem; font-style:italic;
+      color:rgba(92,26,40,0.08); pointer-events:none; user-select:none; line-height:1;
+    }
+    .rev-top { text-align:center; margin-bottom:60px; }
+    .rev-score-block {
+      display:inline-flex; align-items:center; gap:20px;
+      background:rgba(247,242,231,0.04); border:1px solid rgba(247,242,231,0.08);
+      border-radius:2px; padding:24px 36px; margin-bottom:24px;
+    }
+    .rev-num { font-family:'IM Fell English',serif; font-size:4.5rem; font-style:italic; color:var(--ivory); line-height:1; }
+    .rev-stars { color:var(--gold); font-size:1rem; letter-spacing:5px; margin-bottom:4px; }
+    .rev-of { font-size:0.7rem; color:rgba(247,242,231,0.3); letter-spacing:0.1em; }
+    .rev-tags { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .rtag {
+      padding:6px 16px; border:1px solid rgba(184,150,58,0.25);
+      color:var(--gold-lt); font-size:0.6rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+      background:rgba(184,150,58,0.05); border-radius:1px;
+    }
+    .rev-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(247,242,231,0.05); border:1px solid rgba(247,242,231,0.05); }
+    .rc {
+      background:var(--dark); padding:36px;
+      transition:background 0.3s; position:relative;
+    }
+    .rc::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(184,150,58,0.2),transparent); }
+    .rc:hover { background:rgba(247,242,231,0.03); }
+    .rc-stars { color:var(--gold); font-size:0.72rem; letter-spacing:3px; margin-bottom:14px; }
+    .rc-text {
+      font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic;
+      color:rgba(247,242,231,0.65); line-height:1.8; margin-bottom:20px;
+    }
+    .rc-author { display:flex; align-items:center; gap:12px; }
+    .rc-av {
+      width:36px; height:36px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:0.85rem; color:var(--ivory); flex-shrink:0;
+    }
+    .rc-av-a { background:linear-gradient(135deg,#5c1a28,#7a2235); }
+    .rc-av-b { background:linear-gradient(135deg,#8a6f58,#6b5240); }
+    .rc-av-c { background:linear-gradient(135deg,#3a5c3a,#2a4a2a); }
+    .rc-name { font-weight:600; color:rgba(247,242,231,0.8); font-size:0.82rem; }
+    .rc-meta { font-size:0.62rem; color:rgba(247,242,231,0.3); margin-top:1px; }
+    .rc-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid rgba(247,242,231,0.05); }
+    .rchip {
+      font-size:0.55rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+      color:var(--gold-lt); background:rgba(184,150,58,0.08);
+      border:1px solid rgba(184,150,58,0.2); padding:3px 9px;
+    }
+
+    /* ── VISIT ── */
+    #visit { background:var(--ivory2); }
+    .visit-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
+    .vi-card {
+      background:var(--ivory); border:1px solid var(--border);
+    }
+    .vi-header {
+      padding:28px 32px;
+      background:linear-gradient(135deg, var(--wine), var(--wine2));
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .vi-title { font-family:'IM Fell English',serif; font-style:italic; font-size:1.4rem; color:var(--ivory); }
+    .vi-open {
+      display:flex; align-items:center; gap:7px;
+      background:rgba(255,255,255,0.1); border-radius:2px; padding:6px 12px;
+    }
+    .vi-open-dot { width:6px; height:6px; border-radius:50%; background:#7eff8a; animation:blink 2s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .vi-open-text { font-size:0.6rem; color:rgba(247,242,231,0.9); font-weight:600; letter-spacing:0.06em; }
+    .vi-rows { padding:0; }
+    .vi-row {
+      display:flex; gap:16px; align-items:flex-start;
+      padding:18px 28px; border-bottom:1px solid var(--border);
+      transition:background 0.2s;
+    }
+    .vi-row:last-child { border-bottom:none; }
+    .vi-row:hover { background:var(--ivory2); }
+    .vi-ico {
+      width:38px; height:38px;
+      border:1px solid var(--wine-border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.95rem; flex-shrink:0; color:var(--wine);
+    }
+    .vi-lbl { font-size:0.58rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:3px; }
+    .vi-val { font-size:0.88rem; color:var(--ink); font-weight:500; }
+    .vi-val a { color:var(--wine); text-decoration:none; transition:color 0.2s; }
+    .vi-val a:hover { color:var(--wine2); }
+    .vi-sub { font-size:0.72rem; color:var(--muted); margin-top:2px; }
+    .svc-row { padding:18px 28px; display:flex; gap:9px; flex-wrap:wrap; border-top:1px solid var(--border); }
+    .svc {
+      padding:7px 16px; border:1px solid var(--wine-border);
+      font-size:0.65rem; font-weight:600; color:var(--wine);
+      letter-spacing:0.06em; text-transform:uppercase;
+      transition:all 0.2s; background:transparent;
+    }
+    .svc:hover { background:var(--wine); color:var(--ivory); }
+    .map-block { border:1px solid var(--border); }
+    .map-block iframe { display:block; width:100%; height:360px; border:none; filter:sepia(0.2) saturate(0.8); }
+    .map-foot {
+      padding:16px 22px; background:var(--ivory);
+      border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .mf-name { font-family:'IM Fell English',serif; font-style:italic; font-size:0.95rem; color:var(--ink); }
+    .mf-link { color:var(--wine); font-size:0.7rem; font-weight:600; text-decoration:none; text-transform:uppercase; letter-spacing:0.08em; }
+    .mf-link:hover { color:var(--wine2); }
+
+    /* ── CTA ── */
+    #cta {
+      background:var(--dark); text-align:center;
+      padding:100px 70px; position:relative; overflow:hidden;
+    }
+    .cta-bg-text {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      font-family:'IM Fell English',serif; font-style:italic;
+      font-size:18rem; color:rgba(92,26,40,0.06);
+      pointer-events:none; user-select:none; white-space:nowrap; line-height:1;
+    }
+    #cta .h2 { color:var(--ivory); margin-bottom:12px; }
+    #cta .h2-sub { color:rgba(247,242,231,0.35); }
+    #cta .sub { color:rgba(247,242,231,0.45); margin:0 auto 40px; text-align:center; }
+    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; z-index:2; }
+
+    /* ── FOOTER ── */
+    footer {
+      background:var(--ink); padding:40px 70px;
+      display:grid; grid-template-columns:1fr auto 1fr;
+      align-items:center; gap:24px;
+      border-top:1px solid rgba(247,242,231,0.05);
+    }
+    .f-logo-ka { font-family:'IM Fell English',serif; font-style:italic; font-size:1.3rem; color:rgba(247,242,231,0.7); }
+    .f-copy { font-size:0.65rem; color:rgba(247,242,231,0.2); text-align:center; line-height:1.9; letter-spacing:0.04em; }
+    .f-copy a { color:rgba(184,150,58,0.5); text-decoration:none; }
+    .f-right { text-align:right; }
+    .f-phone { color:var(--gold-lt); font-weight:500; font-size:0.88rem; text-decoration:none; transition:color 0.2s; }
+    .f-phone:hover { color:var(--gold); }
+    .f-web { display:block; font-size:0.65rem; color:rgba(247,242,231,0.2); text-decoration:none; margin-top:4px; transition:color 0.2s; }
+    .f-web:hover { color:rgba(247,242,231,0.45); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:1024px) {
+      nav, nav.s { padding:16px 24px; }
+      .nav-links { display:none; }
+      .hero-inner { padding:0 24px 70px; }
+      .hero-badge { display:none; }
+      .sec { padding:80px 24px; }
+      .about-grid { grid-template-columns:1fr; gap:40px; }
+      .about-img-stack { display:none; }
+      .amb-inner { grid-template-columns:1fr; gap:40px; padding:60px 24px; }
+      .menu-grid { grid-template-columns:1fr; }
+      .mc-full { grid-column:span 1; grid-template-columns:1fr; }
+      .mc-full .mc-inner { padding:28px; }
+      .photo-strip { grid-template-columns:1fr 1fr; }
+      .photo-strip2 { grid-template-columns:1fr 1fr; }
+      .rev-grid { grid-template-columns:1fr 1fr; }
+      .visit-grid { grid-template-columns:1fr; }
+      footer { grid-template-columns:1fr; text-align:center; }
+      .f-right { text-align:center; }
+    }
+    @media (max-width:640px) {
+      .rev-grid { grid-template-columns:1fr; }
+      #cta { padding:80px 24px; }
+      .cta-bg-text { font-size:8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="logo-ka">Dante</div>
+    <div class="logo-en">კაფე · Tbilisi</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">ჩვენ შესახებ</a></li>
+    <li><a href="#menu">მენიუ</a></li>
+    <li><a href="#gallery">ფოტო</a></li>
+    <li><a href="#reviews">შეფასებები</a></li>
+    <li><a href="#visit">ვიზიტი</a></li>
+  </ul>
+  <a href="tel:555399222" class="nav-reserve">☎ 555 39 92 22</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-ornament"></div>
+
+  <div class="hero-badge">
+    <div class="hb-n">4.5</div>
+    <div class="hb-l">★ 786 review</div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">ლერმონტოვი 15 · თბილისი</div>
+    <h1 class="hero-title">Café<br/>Dante</h1>
+    <div class="hero-title-ka">ვინტაჟური სული, ბოჰემური გული</div>
+    <div class="hero-rule"></div>
+    <p class="hero-desc">
+      კლასიკური მუსიკა, ვინტაჟური ანტიკვარიატი, ბალკონი ქალაქის ხედით — ეს არ არის მხოლოდ კაფე. ეს სივრცეა, სადაც დრო ნელდება.
+    </p>
+    <div class="hero-meta">
+      <div class="hm"><span class="hm-ico">🕰</span> <span>ღიაა <strong>4:00-მდე</strong></span></div>
+      <div class="hm"><span class="hm-ico">🏺</span> <span><strong>ანტიკვარული ნივთები</strong></span></div>
+      <div class="hm"><span class="hm-ico">🌿</span> <span>ბალკონი <strong>42</strong> შეფასება</span></div>
+      <div class="hm"><span class="hm-ico">💰</span> <span><strong>20–70 ₾</strong> ერთ ადამიანზე</span></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-wine"><span>✦ მენიუ</span></a>
+      <a href="#visit" class="btn-ghost-wine">📍 გამოგვინახე</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item">კაფე დანტე</div>
+    <div class="tick-item">Antique Décor</div>
+    <div class="tick-item">ბალკონი</div>
+    <div class="tick-item">Closes 4 AM</div>
+    <div class="tick-item">კლასიკური მუსიკა</div>
+    <div class="tick-item">Basque Cheesecake</div>
+    <div class="tick-item">ლერმონტოვი 15</div>
+    <div class="tick-item">Vintage Décor</div>
+    <div class="tick-item">4.5 ★ 786 Reviews</div>
+    <div class="tick-item">კაფე დანტე</div>
+    <div class="tick-item">Antique Décor</div>
+    <div class="tick-item">ბალკონი</div>
+    <div class="tick-item">Closes 4 AM</div>
+    <div class="tick-item">კლასიკური მუსიკა</div>
+    <div class="tick-item">Basque Cheesecake</div>
+    <div class="tick-item">ლერმონტოვი 15</div>
+    <div class="tick-item">Vintage Décor</div>
+    <div class="tick-item">4.5 ★ 786 Reviews</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="ct">
+    <div class="about-grid">
+      <div class="about-img-stack rvl">
+        <div class="ai ai-main">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=85" alt="Dante interior" />
+        </div>
+        <div class="ai ai-sec">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=85" alt="Coffee" />
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-n">∞</div>
+          <div class="ai-card-l">ატმოსფერო</div>
+        </div>
+        <div class="ai-night">
+          <div class="ai-night-l">ღიაა</div>
+          <div class="ai-night-v">4:00-მდე</div>
+        </div>
+      </div>
+      <div class="rvr">
+        <span class="eyebrow">ჩვენ შესახებ</span>
+        <h2 class="h2">სივრცე, სადაც<br/>დრო ნელდება</h2>
+        <div class="rule"></div>
+        <p class="sub">
+          კაფე დანტე თბილისის ერთ-ერთი ყველაზე ატმოსფერული სივრცეა — ვინტაჟური ანტიკვარიატით სავსე, კლასიკური მუსიკით, ხის ძველი ავეჯითა და ზოგჯერ შეუმჩნეველი, მაგრამ ყოველთვის მოგახსენებელი სიჩუმით. ყოველი კუთხე ამბავს ყვება.
+        </p>
+        <div class="feat-list">
+          <div class="fi rv d1">
+            <div class="fi-num">I</div>
+            <div class="fi-body">
+              <strong>ანტიკვარული ნივთები</strong>
+              <span>ყოველი ნივთი მოძიებული და მოვლილია — ძველი ლამპები, ვინტაჟური სახლის ავეჯი, გასული საუკუნის სუნთქვა. ოთახში სეირნობ და ბებიის სახლის სიჩუმეს გრძნობ.</span>
+            </div>
+          </div>
+          <div class="fi rv d2">
+            <div class="fi-num">II</div>
+            <div class="fi-body">
+              <strong>ბალკონი ქალაქის ხედით</strong>
+              <span>42 ვიზიტორი სპეციალურად ბალკონს ახსენებს. ქალაქის ხმაური, ცაზე ვარსკვლავები, ყავის ჭიქა — სრულყოფილი კომბინაცია.</span>
+            </div>
+          </div>
+          <div class="fi rv d3">
+            <div class="fi-num">III</div>
+            <div class="fi-body">
+              <strong>ღიაა 4 საათამდე</strong>
+              <span>ღამის თბილისი სხვა სახეა. კაფე დანტე მისასვლელია გვიან ღამეს — ვახშამი, ყავა, ბოლო ლუდი ან უბრალოდ — სახლთან ახლოს ყოფნის შეგრძნება.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIANCE -->
+<section id="ambiance">
+  <div class="amb-bg"></div>
+  <div class="amb-overlay"></div>
+  <div class="amb-inner">
+    <div class="amb-text rvl">
+      <div class="balcony-tag">🌿 ბალკონი — 42 ხსენება</div>
+      <span class="eyebrow" style="color:var(--gold)">ატმოსფერო</span>
+      <h2 class="h2">ვინტაჟური<br/>სივრცის სუნთქვა</h2>
+      <div class="amb-rule"></div>
+      <p class="sub">კლასიკური მუსიკა, ვინტაჟური ნივთები, ბალკონი — სამი ელემენტი, რომელიც კაფე დანტეს განსაკუთრებულ ადგილად აქცევს.</p>
+      <a href="#visit" class="btn-wine" style="display:inline-block;margin-top:8px"><span>✦ დაგვიკავშირდი</span></a>
+    </div>
+    <div class="amb-quotes rvr">
+      <div class="amb-q d1">
+        <div class="amb-q-text">"The place looked like old-fashioned homes — everything antique and highly valuable. I felt like I was at my grandmother's house."</div>
+        <div class="amb-q-author">— Lina, Local Guide · 9 months ago</div>
+      </div>
+      <div class="amb-q d2">
+        <div class="amb-q-text">"Antique décor all around, very good food and atmosphere! Super nice and unique experience!"</div>
+        <div class="amb-q-author">— Lea Khalife, Local Guide · 6 months ago</div>
+      </div>
+      <div class="amb-q d3">
+        <div class="amb-q-text">"Все еще чудесное место, спустя два года. Очень атмосферно." <span style="color:rgba(247,242,231,0.25);font-size:0.85em">(ისევ საოცარი ადგილია, ორი წლის შემდეგ. ძალიან ატმოსფეროა.)</span></div>
+        <div class="amb-q-author">— Visitor · 6 months ago</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="sec">
+  <div class="ct">
+    <div class="menu-header">
+      <div class="rv">
+        <span class="eyebrow">მენიუ</span>
+        <h2 class="h2" style="margin-bottom:0">სახლური<br/>კულინარია</h2>
+      </div>
+      <p class="sub rv" style="max-width:300px;">ქართული სუფრიდან ევროპულ სატკბოებამდე — ყველაფერი სახლური ოსტატობით.</p>
+    </div>
+    <div class="menu-grid">
+      <!-- Big feature -->
+      <div class="mc mc-full rv">
+        <div class="mc-img">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=85" alt="Basque Cheesecake" loading="lazy" />
+        </div>
+        <div class="mc-inner">
+          <div class="mc-cat">★ ყველაზე პოპულარული</div>
+          <div class="mc-name">Basque Cheesecake</div>
+          <p class="mc-desc">ბასკური ჩიზქეიქი — კარამელირებული ქერქი, ნაზი შიგნეულობა. ყოველ ვიზიტზე შეუცვლელი. 12 ადამიანი სპეციალურად ახსენებს.</p>
+          <div class="mc-footer">
+            <div class="mc-price">18 ₾</div>
+            <div class="mc-tag">★ 12 Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mc rv d1">
+        <div class="mc-img">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Georgian Cheese Board" loading="lazy" />
+        </div>
+        <div class="mc-inner">
+          <div class="mc-cat">ქართული</div>
+          <div class="mc-name">Georgian Cheese Board</div>
+          <p class="mc-desc">ქართული ყველების ასორტი — სულგუნი, ნადუღი, შინდისური. სახლური ლეჩო და ახალი პური.</p>
+          <div class="mc-footer"><div class="mc-price">22 ₾</div></div>
+        </div>
+      </div>
+
+      <div class="mc rv d2">
+        <div class="mc-img">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Tolma" loading="lazy" />
+        </div>
+        <div class="mc-inner">
+          <div class="mc-cat">ქართული</div>
+          <div class="mc-name">Tolma in Grape Leaves</div>
+          <p class="mc-desc">ბაბუჩალებში გახვეული ტოლმა, ნოხჩ-სუნელი, ნარნარი ბულიონით — ბებიის სახლის გემო.</p>
+          <div class="mc-footer"><div class="mc-price">18 ₾</div></div>
+        </div>
+      </div>
+
+      <div class="mc rv d3">
+        <div class="mc-img">
+          <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" alt="Waffle with Nutella" loading="lazy" />
+        </div>
+        <div class="mc-inner">
+          <div class="mc-cat">სატკბო</div>
+          <div class="mc-name">Waffle with Nutella & Ice Cream</div>
+          <p class="mc-desc">ოქროსფერი ვაფლი, Nutella, ნაყინი — ყოველი ასაკის საყვარელი.</p>
+          <div class="mc-footer"><div class="mc-price">14 ₾</div></div>
+        </div>
+      </div>
+
+      <div class="mc rv d4">
+        <div class="mc-img">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Blue Cheese Salad" loading="lazy" />
+        </div>
+        <div class="mc-inner">
+          <div class="mc-cat">სალათი</div>
+          <div class="mc-name">Blue Cheese Salad with Walnuts</div>
+          <p class="mc-desc">ლურჯი ყველი, ნიგოზი, ყურძენი — კლასიკური ამბავი ახლებური კომბინაციით.</p>
+          <div class="mc-footer"><div class="mc-price">16 ₾</div></div>
+        </div>
+      </div>
+
+      <div class="mc rv d5">
+        <div class="mc-inner" style="padding-bottom:16px">
+          <div class="mc-cat">სასმელები</div>
+          <div class="mc-name">Latte & Home Made Lemonade</div>
+          <p class="mc-desc" style="margin-bottom:28px">ბარისტა ლათე — ნაზი, ქაფიანი. სახლური ლემონათი სეზონური ხილით — ყოველდღე სახლში კეთდება.</p>
+          <div class="mc-footer" style="margin-bottom:16px"><div class="mc-price">Latte 9 ₾ &nbsp;·&nbsp; Lemonade 8 ₾</div></div>
+        </div>
+        <div class="mc-img" style="margin-top:0;margin-bottom:0;border-radius:0">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Latte" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="mc rv d6">
+        <div class="mc-img">
+          <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600&q=80" alt="Bacon Egg Sandwich" loading="lazy" />
+        </div>
+        <div class="mc-inner">
+          <div class="mc-cat">საუზმე</div>
+          <div class="mc-name">Sandwich with Bacon, Egg & Fries</div>
+          <p class="mc-desc">კვერცხი, ბეკონი, სახლური პური — გვიანი საუზმე ან ღამის ვახშამი. მომზადებულია 4:00-მდე.</p>
+          <div class="mc-footer"><div class="mc-price">20 ₾</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec" style="padding-bottom:80px">
+  <div class="ct">
+    <div class="gal-intro rv">
+      <span class="eyebrow" style="justify-content:center">ფოტოგრაფია</span>
+      <h2 class="h2" style="text-align:center">ვინტაჟური<br/><em style="font-style:italic;color:var(--wine)">კუთხეები</em></h2>
+    </div>
+    <div class="photo-strip rv">
+      <div class="ps ps-a"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80" alt="Cafe" loading="lazy" /></div>
+      <div class="ps ps-a"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Vintage cafe" loading="lazy" /></div>
+      <div class="ps ps-a"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="Coffee" loading="lazy" /></div>
+      <div class="ps ps-a"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="Barista" loading="lazy" /></div>
+      <div class="ps ps-a"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=80" alt="Cozy cafe" loading="lazy" /></div>
+    </div>
+    <div class="photo-strip2 rv" style="margin-top:6px">
+      <div class="ps ps-b"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80" alt="Latte" loading="lazy" /></div>
+      <div class="ps ps-b"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Cheesecake" loading="lazy" /></div>
+      <div class="ps ps-b"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Night cafe" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec" style="background:var(--dark)">
+  <div class="ct">
+    <div class="rev-top rv">
+      <span class="eyebrow" style="color:var(--gold);justify-content:center">შეფასებები</span>
+      <div class="rev-score-block">
+        <div class="rev-num">4.5</div>
+        <div>
+          <div class="rev-stars">★★★★★</div>
+          <div class="rev-of">786 შეფასება · Google</div>
+        </div>
+      </div>
+      <div class="rev-tags">
+        <span class="rtag">🌿 balcony — 42</span>
+        <span class="rtag">🏺 antique decor — 13</span>
+        <span class="rtag">🍰 cheesecake — 12</span>
+        <span class="rtag">🌙 late night</span>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rc rv d1">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text">"I sat alone. The place looked like old-fashioned homes — everything antique and highly valuable. Every item and object was carefully chosen. Classical music played, perfect to enjoy with the coffee. I felt like I was at my grandmother's house. I truly enjoyed it."</p>
+        <div class="rc-author">
+          <div class="rc-av rc-av-b">L</div>
+          <div>
+            <div class="rc-name">Lina</div>
+            <div class="rc-meta">Local Guide · 65 reviews · 9 months ago</div>
+          </div>
+        </div>
+        <div class="rc-chips"><span class="rchip">Antique</span><span class="rchip">Classical Music</span><span class="rchip">Cozy</span></div>
+      </div>
+      <div class="rc rv d2">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text">"Super nice and unique experience! Antique décor all around, very good food and atmosphere!"</p>
+        <div class="rc-author">
+          <div class="rc-av rc-av-c">L</div>
+          <div>
+            <div class="rc-name">Lea Khalife</div>
+            <div class="rc-meta">Local Guide · 10 reviews · 6 months ago</div>
+          </div>
+        </div>
+        <div class="rc-chips"><span class="rchip">Antique Décor</span><span class="rchip">Unique</span></div>
+      </div>
+      <div class="rc rv d3">
+        <div class="rc-stars">★★★★★</div>
+        <p class="rc-text">"Все еще чудесное место, спустя два года. Очень атмосферно."<br/><span style="font-size:0.82em;color:rgba(247,242,231,0.3)">(ისევ საოცარი ადგილია, ორი წლის შემდეგ. ძალიან ატმოსფეროა.)</span></p>
+        <div class="rc-author">
+          <div class="rc-av rc-av-a">V</div>
+          <div>
+            <div class="rc-name">Visitor</div>
+            <div class="rc-meta">6 months ago</div>
+          </div>
+        </div>
+        <div class="rc-chips"><span class="rchip">Atmosphere</span><span class="rchip">Returning Guest</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec">
+  <div class="ct">
+    <div class="rv" style="text-align:center;margin-bottom:56px">
+      <span class="eyebrow" style="justify-content:center">გვეწვიე</span>
+      <h2 class="h2" style="text-align:center">ლერმონტოვი 15,<br/><em style="font-style:italic;color:var(--wine)">თბილისი</em></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="rvl">
+        <div class="vi-card">
+          <div class="vi-header">
+            <div class="vi-title">კაფე დანტე</div>
+            <div class="vi-open">
+              <div class="vi-open-dot"></div>
+              <div class="vi-open-text">ახლა ღიაა · 4:00-მდე</div>
+            </div>
+          </div>
+          <div class="vi-rows">
+            <div class="vi-row">
+              <div class="vi-ico">📍</div>
+              <div>
+                <div class="vi-lbl">მისამართი</div>
+                <div class="vi-val">გიგა ლორთქიფანიძის ქ. 1 / ლერმონტოვი 15, თბილისი 0114</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">📞</div>
+              <div>
+                <div class="vi-lbl">ტელეფონი</div>
+                <div class="vi-val"><a href="tel:555399222">555 39 92 22</a></div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">🕙</div>
+              <div>
+                <div class="vi-lbl">სამუშაო საათები</div>
+                <div class="vi-val">ყოველდღე — 4:00-მდე</div>
+                <div class="vi-sub">ღამის კაფე · Late Night Venue</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">💰</div>
+              <div>
+                <div class="vi-lbl">ფასები</div>
+                <div class="vi-val">20 – 70 ₾ ერთ ადამიანზე</div>
+              </div>
+            </div>
+            <div class="vi-row">
+              <div class="vi-ico">🌐</div>
+              <div>
+                <div class="vi-lbl">ვებ-გვერდი</div>
+                <div class="vi-val"><a href="https://cafedante.ge" target="_blank" rel="noopener">cafedante.ge</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="svc-row">
+            <div class="svc">🍽 Dine-in</div>
+            <div class="svc">🥡 Takeaway</div>
+            <div class="svc">🛵 Delivery</div>
+            <div class="svc">🌿 ბალკონი</div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="map-block">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2978.5!2d44.8030!3d41.6930!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440!2s15+Mikheil+Lermontovi+St+Tbilisi!5e0!3m2!1ska!2sge!4v1"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Cafe Dante on Google Maps">
+          </iframe>
+          <div class="map-foot">
+            <div>
+              <div class="mf-name">კაფე დანტე</div>
+              <div style="font-size:0.65rem;color:var(--muted)">ლერმონტოვი 15, თბილისი 0114</div>
+            </div>
+            <a href="https://maps.google.com/?q=Cafe+Dante+Lermontov+15+Tbilisi" target="_blank" rel="noopener" class="mf-link">↗ Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg-text">Dante</div>
+  <div class="ct" style="position:relative;z-index:2">
+    <span class="eyebrow rv" style="color:var(--gold);justify-content:center">მოგვხედე</span>
+    <h2 class="h2 rv">ღამე ჯერ<br/>არ დამთავრებულა</h2>
+    <div class="h2-sub rv">ლერმონტოვი 15 · ღიაა 4:00-მდე</div>
+    <p class="sub rv">ყავა, ვახშამი, ბალკონი, კლასიკური მუსიკა — გელოდებით.</p>
+    <div class="cta-btns rv">
+      <a href="tel:555399222" class="btn-wine"><span>☎ 555 39 92 22</span></a>
+      <a href="https://cafedante.ge" target="_blank" rel="noopener" class="btn-ghost-wine">cafedante.ge ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo-ka">კაფე Dante</div>
+  <div class="f-copy">
+    © 2025 Café Dante · ლერმონტოვი 15, თბილისი 0114<br />
+    Built by <a href="https://codesmyth.dev">CodesMyth</a>
+  </div>
+  <div class="f-right">
+    <a href="tel:555399222" class="f-phone">555 39 92 22</a>
+    <a href="https://cafedante.ge" target="_blank" rel="noopener" class="f-web">cafedante.ge</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cur = document.getElementById('cur');
+  let cx=0,cy=0,lx=0,ly=0;
+  document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;});
+  (function loop(){
+    lx+=(cx-lx)*0.1; ly+=(cy-ly)*0.1;
+    cur.style.left=lx+'px'; cur.style.top=ly+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.mc,.rc,.ai,.ps').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('h'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('h'));
+  });
+
+  // Nav scroll
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>60),{passive:true});
+
+  // Reveal
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:0.08});
+  document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
